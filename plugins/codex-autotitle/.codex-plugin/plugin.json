@@ -1,0 +1,12 @@
+{
+  "name": "codex-autotitle",
+  "version": "0.1.0",
+  "description": "自动整理 Codex 会话标题，支持手动总结、锁定和恢复。",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Codex AutoTitle",
+    "shortDescription": "按对话进度更新标题，保留最近 5 次改名记录",
+    "category": "Productivity"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -B -X utf8 -c \"import os,runpy;runpy.run_path(os.path.join(os.environ['PLUGIN_ROOT'],'autotitle.py'),run_name='__main__')\" hook",
+            "async": true,
+            "timeout": 150
+          }
+        ]
+      }
+    ]
+  }
+}

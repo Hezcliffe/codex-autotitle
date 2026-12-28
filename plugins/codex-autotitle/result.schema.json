@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "changed": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "title",
+    "summary",
+    "changed"
+  ],
+  "additionalProperties": false
+}
