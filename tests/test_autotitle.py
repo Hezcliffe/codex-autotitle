@@ -12,6 +12,7 @@ from uuid import uuid4
 PLUGIN = Path(__file__).resolve().parents[1] / "plugins" / "codex-autotitle"
 sys.path.insert(0, str(PLUGIN))
 import autotitle as app
+import bridge
 from bridge import Problem, Server
 from timeline import clean, first_line_title, human, timeline
 
@@ -80,6 +81,17 @@ class TestAutoTitle(unittest.TestCase):
     def advance(self, n):
         for _ in range(n):
             self.act(event=self.turn())
+
+    def test_summary_pins_luna_low_without_default_model_retry(self):
+        with patch.object(bridge, "codex", return_value="codex"), \
+                patch.object(bridge.subprocess, "run") as run:
+            run.return_value.returncode = 1
+            with self.assertRaisesRegex(Problem, "model_failed"):
+                bridge.summarize({"turns": []}, self.cfg)
+            run.assert_called_once()
+            cmd = run.call_args.args[0]
+            self.assertEqual(cmd[cmd.index("--model") + 1], "gpt-5.6-luna")
+            self.assertEqual(cmd[cmd.index("--effort") + 1], "low")
 
     def test_fifth_turn_and_rolling_window(self):
         self.advance(4)

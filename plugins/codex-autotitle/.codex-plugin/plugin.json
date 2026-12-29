@@ -1,6 +1,6 @@
 {
   "name": "codex-autotitle",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "自动整理 Codex 会话标题，支持手动总结、锁定和恢复。",
   "skills": "./skills/",
   "hooks": "./hooks/hooks.json",

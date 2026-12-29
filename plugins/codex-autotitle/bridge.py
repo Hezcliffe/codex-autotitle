@@ -43,7 +43,7 @@ class Server:
         self.reader = threading.Thread(target=self._read, daemon=True)
         self.reader.start()
         try:
-            self.call("initialize", {"clientInfo": {"name": "autotitle", "version": "0.1.0"},
+            self.call("initialize", {"clientInfo": {"name": "autotitle", "version": "0.1.1"},
                                      "capabilities": {"experimentalApi": True}})
             self._write({"method": "initialized", "params": {}})
             return self
@@ -124,6 +124,7 @@ def summarize(data, config):
         f"使用{config['language']}，标题最多 {config['max_length']} 个字符。\n"
     )
     cmd = [codex(), "exec", "--ephemeral", "--skip-git-repo-check",
+           "--model", "gpt-5.6-luna", "--effort", "low",
            "--no-read-memories", "--no-subagents", "--web-search", "disabled",
            "--sandbox", "read-only", "--color", "never",
            "--output-schema", str(ROOT / "result.schema.json")]
